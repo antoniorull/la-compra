@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Elegir plato</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1A27B8}a:hover{color:#2A3BFF}
+button,input{font:inherit;color:inherit}
+input::placeholder{color:#5A6070}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFFFF;color:#141519;font-family:'Work Sans',system-ui,sans-serif;overflow:hidden">
+  <header style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:16px 12px 4px 20px">
+    <div>
+      <span class="mono" style="display:block;font-size:12px;color:#5A6070;text-transform:uppercase">Vie 1 · comida</span>
+      <h1 style="margin:4px 0 0;font-size:30px;line-height:36px;font-weight:300;letter-spacing:-0.045em">Elegir plato</h1>
+    </div>
+    <a href="SP-Menus.dc.html" aria-label="Cerrar y volver a menús" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#141519">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="padding:8px 20px 12px;border-bottom:1px solid #CCD0DA">
+    <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar o crear plato</label>
+    <div style="display:flex;align-items:center;gap:10px;height:52px;box-sizing:border-box;padding:0 14px;border:2px solid #2A3BFF">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6070" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
+      <input id="q" type="text" autocomplete="off" placeholder="Busca o escribe un plato nuevo" value="{{query}}" onChange="{{onQuery}}" style="flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:17px;outline:none">
+    </div>
+    <div style="display:flex;gap:6px;margin-top:10px">
+      <sc-for list="{{quick}}" as="k" hint-placeholder-count="3">
+        <button onClick="{{k.pick}}" aria-pressed="{{k.pressed}}" style="height:36px;padding:0 12px;border:1px solid {{k.border}};background:{{k.bg}};color:{{k.color}};font-size:13px;cursor:pointer">{{k.label}}</button>
+      </sc-for>
+    </div>
+  </div>
+
+  <main class="scroll" style="flex:1;min-height:0;overflow-y:auto;padding:0 20px 110px">
+    <sc-if value="{{showCreate}}" hint-placeholder-val="{{ false }}">
+      <a href="SP-Plato.dc.html" style="margin-top:16px;display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #CCD0DA;background:#F6F7F9;text-decoration:none;color:#141519">
+        <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+          <span class="mono" style="font-size:11px;text-transform:uppercase;color:#5A6070">Plato nuevo</span>
+          <span style="font-size:18px;line-height:23px;font-weight:500">{{newName}}</span>
+          <span style="font-size:13px;line-height:18px;color:#5A6070">Se crea y a continuación eliges sus ingredientes entre tus productos.</span>
+        </span>
+        <span style="flex-shrink:0;display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;background:#2A3BFF;color:#FFFFFF;font-size:14px;font-weight:500">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Crear
+        </span>
+      </a>
+    </sc-if>
+
+    <sc-for list="{{groups}}" as="g" hint-placeholder-count="2">
+      <section style="margin-top:18px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid #CCD0DA">
+          <h2 class="mono" style="margin:0;font-size:12px;font-weight:500;text-transform:uppercase;color:#5A6070">{{g.title}}</h2>
+          <span class="mono" style="font-size:12px;color:#5A6070">{{g.count}}</span>
+        </div>
+        <sc-for list="{{g.items}}" as="p" hint-placeholder-count="3">
+          <button onClick="{{p.pick}}" aria-pressed="{{p.pressed}}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 0;border:0;border-bottom:1px solid #E1E4EA;background:transparent;text-align:left;cursor:pointer">
+            <span style="flex-shrink:0;width:10px;height:10px;background:{{p.mark}}"></span>
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+              <span style="font-size:16px;line-height:21px;font-weight:500">{{p.name}}</span>
+              <span style="font-size:12px;line-height:16px;color:{{p.statusColor}}">{{p.status}}</span>
+            </span>
+            <span class="mono" style="flex-shrink:0;font-size:11px;color:#5A6070">{{p.last}}</span>
+            <span style="flex-shrink:0;width:28px;height:28px;box-sizing:border-box;border:{{p.ring}};background:{{p.dot}};display:flex;align-items:center;justify-content:center">
+              <sc-if value="{{p.selected}}" hint-placeholder-val="{{ false }}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+              </sc-if>
+            </span>
+          </button>
+        </sc-for>
+      </section>
+    </sc-for>
+  </main>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 20px;background:#FFFFFF;border-top:1px solid #CCD0DA">
+    <sc-if value="{{hasPick}}" hint-placeholder-val="{{ true }}">
+      <a href="SP-Menus.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:56px;background:#2A3BFF;color:#FFFFFF;text-decoration:none">
+        <span style="font-size:16px;font-weight:500">Poner {{pickName}}</span>
+        <span class="mono" style="font-size:11px;opacity:0.85">{{pickNote}}</span>
+      </a>
+    </sc-if>
+    <sc-if value="{{noPick}}" hint-placeholder-val="{{ false }}">
+      <span style="display:flex;align-items:center;justify-content:center;height:56px;background:#E1E4EA;color:#5A6070;font-size:15px">Elige un plato para el viernes</span>
+    </sc-if>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { query: '', picked: null };
+  }
+  renderVals() {
+    const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const st = this.state;
+    const q = norm(st.query);
+    const plates = [
+      { id: 'a', name: 'Macarrones con tomate', falta: [], lista: [], last: 'hace 4 días', uses: 12 },
+      { id: 'b', name: 'Pollo al horno', falta: ['patatas', 'limones'], lista: [], last: 'hace 9 días', uses: 8 },
+      { id: 'c', name: 'Tortilla francesa con ensalada', falta: [], lista: ['tomates pera'], last: 'hace 6 días', uses: 10 },
+      { id: 'd', name: 'Crema de verduras', falta: ['calabacín', 'puerro'], lista: [], last: 'hace 3 semanas', uses: 5 },
+      { id: 'e', name: 'Huevos rotos', falta: ['patatas'], lista: [], last: 'hace 2 semanas', uses: 4 },
+      { id: 'f', name: 'Arroz a la cubana', falta: [], lista: ['arroz redondo'], last: 'hace 10 días', uses: 7 },
+      { id: 'g', name: 'Sopa de fideos', falta: [], lista: [], last: 'hace 1 mes', uses: 3 },
+      { id: 'h', name: 'Merluza a la gallega', falta: ['merluza'], lista: [], last: 'hace 3 semanas', uses: 6 },
+      { id: 'x', name: 'Fuera de casa', special: true },
+      { id: 'y', name: 'Sobras', special: true }
+    ];
+    const row = (p) => {
+      const on = st.picked === p.id;
+      let status, statusColor, mark;
+      if (p.falta.length) { status = 'Falta: ' + p.falta.join(', '); statusColor = '#8A5A00'; mark = '#C98A0B'; }
+      else if (p.lista.length) { status = 'En la lista: ' + p.lista.join(', '); statusColor = '#1A27B8'; mark = '#2A3BFF'; }
+      else { status = 'Tienes todo'; statusColor = '#383C46'; mark = '#B8E62E'; }
+      return {
+        name: p.name, status, statusColor, mark, last: p.last, selected: on,
+        pressed: on ? 'true' : 'false', ring: on ? '0' : '1px solid #B9BEC9', dot: on ? '#2A3BFF' : '#FFFFFF',
+        pick: () => this.setState({ picked: on ? null : p.id })
+      };
+    };
+    const normal = plates.filter((p) => !p.special && (!q || norm(p.name).includes(q)));
+    const ready = normal.filter((p) => !p.falta.length).sort((a, b) => b.uses - a.uses);
+    const notReady = normal.filter((p) => p.falta.length).sort((a, b) => b.uses - a.uses);
+    const groups = [];
+    if (ready.length) groups.push({ title: 'Puedes hacerlo ya', count: String(ready.length), items: ready.map(row) });
+    if (notReady.length) groups.push({ title: 'Hay que comprar algo', count: String(notReady.length), items: notReady.map(row) });
+    const quick = plates.filter((p) => p.special).map((p) => {
+      const on = st.picked === p.id;
+      return { label: p.name, pressed: on ? 'true' : 'false', border: on ? '#141519' : '#CCD0DA', bg: on ? '#141519' : '#FFFFFF', color: on ? '#FFFFFF' : '#383C46', pick: () => this.setState({ picked: on ? null : p.id }) };
+    });
+    const picked = plates.find((p) => p.id === st.picked);
+    let pickNote = '';
+    if (picked && !picked.special) pickNote = picked.falta.length ? 'y añadir a la lista: ' + picked.falta.join(', ') : 'tienes todo lo necesario';
+    if (picked && picked.special) pickNote = 'sin ingredientes';
+    const exact = plates.some((p) => norm(p.name) === q);
+    const raw = st.query.trim();
+    return {
+      query: st.query,
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      quick, groups,
+      showCreate: !!q && !exact,
+      newName: raw ? raw.charAt(0).toUpperCase() + raw.slice(1) : '',
+      hasPick: !!picked, noPick: !picked,
+      pickName: picked ? (picked.special ? '«' + picked.name + '»' : picked.name.toLowerCase()) : '',
+      pickNote
+    };
+  }
+}
+</script>
+</body>
+</html>

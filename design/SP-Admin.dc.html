@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Administración</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1A27B8}a:hover{color:#2A3BFF}
+button,input,select{font:inherit;color:inherit}
+input:focus,select:focus{outline:2px solid #2A3BFF;outline-offset:0}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFFFF;color:#141519;font-family:'Work Sans',system-ui,sans-serif;overflow:hidden">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 0 20px">
+    <h1 style="margin:0;font-size:30px;line-height:36px;font-weight:300;letter-spacing:-0.045em">Admin</h1>
+    <a href="SP-Main.dc.html" style="display:flex;align-items:center;height:44px;padding:0 8px;text-decoration:none;font-size:15px;font-weight:500">Volver a la lista</a>
+  </header>
+  <p style="margin:4px 20px 0;padding-bottom:12px;border-bottom:1px solid #CCD0DA;font-size:14px;line-height:20px;color:#5A6070">Arregla productos mal guardados o repetidos.</p>
+
+  <main class="scroll" style="flex:1;min-height:0;overflow-y:auto;padding:16px 20px 32px;display:flex;flex-direction:column;gap:22px">
+    <sc-if value="{{isProducts}}" hint-placeholder-val="{{ true }}">
+      <div class="scroll" style="display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:0 20px">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="4">
+          <button onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" class="mono" style="flex-shrink:0;height:36px;padding:0 12px;border:1px solid {{f.border}};background:{{f.bg}};color:{{f.color}};font-size:12px;white-space:nowrap;cursor:pointer">{{f.label}}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{showDup}}" hint-placeholder-val="{{ true }}">
+        <section style="display:flex;flex-direction:column;gap:8px">
+          <h2 class="mono" style="margin:0;font-size:12px;font-weight:500;text-transform:uppercase;color:#5A6070">Posible duplicado</h2>
+          <div style="border:1px solid #CCD0DA">
+            <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr))">
+              <div style="padding:12px;border-right:1px solid #CCD0DA">
+                <span style="display:block;font-size:15px;font-weight:500">Leche semidesnatada</span>
+                <span style="display:block;margin-top:2px;font-size:12px;line-height:16px;color:#5A6070">Pascual · 1 L · 14 compras</span>
+              </div>
+              <div style="padding:12px">
+                <span style="display:block;font-size:15px;font-weight:500">leche semi</span>
+                <span style="display:block;margin-top:2px;font-size:12px;line-height:16px;color:#8A5A00">Solo nombre · 2 compras</span>
+              </div>
+            </div>
+            <div style="display:flex;border-top:1px solid #CCD0DA">
+              <button onClick="{{keepApart}}" style="flex:1;height:46px;border:0;border-right:1px solid #CCD0DA;background:#FFFFFF;font-size:14px;cursor:pointer">Son distintos</button>
+              <button onClick="{{merge}}" style="flex:1;height:46px;border:0;background:#2A3BFF;color:#FFFFFF;font-size:14px;font-weight:500;cursor:pointer">Fusionar en el primero</button>
+            </div>
+          </div>
+          <p style="margin:0;font-size:12px;line-height:16px;color:#5A6070">Al fusionar se suman las compras y el histórico pasa al primero.</p>
+        </section>
+      </sc-if>
+
+      <section style="display:flex;flex-direction:column">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid #CCD0DA">
+          <h2 class="mono" style="margin:0;font-size:12px;font-weight:500;text-transform:uppercase;color:#5A6070">Productos con problemas</h2>
+          <span class="mono" style="font-size:12px;color:#5A6070">{{issueCount}}</span>
+        </div>
+        <sc-for list="{{issues}}" as="i" hint-placeholder-count="4">
+          <div style="display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 0;border-bottom:1px solid #E1E4EA">
+            <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+              <span style="font-size:16px;line-height:21px;font-weight:500">{{i.name}}</span>
+              <span style="font-size:12px;line-height:16px;color:{{i.color}}">{{i.problem}}</span>
+            </span>
+            <a href="SP-Ficha.dc.html" style="flex-shrink:0;display:flex;align-items:center;height:36px;padding:0 12px;border:1px solid #2A3BFF;text-decoration:none;font-size:13px;font-weight:500">Arreglar</a>
+          </div>
+        </sc-for>
+      </section>
+    </sc-if>
+
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = {
+      tab: 'products', filter: 'all', dupDone: false,
+      matches: [
+        { id: 'm1', product: 'Arroz redondo · 1 kg', store: 'Gadis', found: 'Arroz redondo SOS 1 kg', price: '1,69 €', reason: 'Mismo formato · marca distinta (equivalente)' },
+        { id: 'm2', product: 'Yogur natural · pack 4', store: 'Eroski', found: 'Yogur natural Eroski 8 × 125 g', price: '2,29 €', reason: 'Formato distinto: 8 en vez de 4' }
+      ],
+      stores: [
+        { name: 'Gadis', on: true, cp: '15701', method: 'API de la tienda', status: 'Hoy 03:04 · 18 precios · OK', ok: true },
+        { name: 'Froiz', on: true, cp: '15701', method: 'Lectura de la web', status: 'Hoy 03:11 · 17 precios · OK', ok: true },
+        { name: 'Eroski', on: true, cp: '15701', method: 'Lectura de la web', status: 'Hoy 03:19 · error 429, demasiadas peticiones', ok: false }
+      ],
+      running: null, hour: '03:00', pace: '2', robots: true, scope: false
+    };
+  }
+  renderVals() {
+    const st = this.state;
+    const tabs = [['products', 'Productos'], ['stores', 'Supermercados']].map(([id, label]) => {
+      const on = st.tab === id;
+      return { label, pressed: on ? 'true' : 'false', line: on ? '#2A3BFF' : 'transparent', weight: on ? 500 : 400, color: on ? '#141519' : '#5A6070', pick: () => this.setState({ tab: id }) };
+    });
+    const allIssues = [
+      { name: 'Tomates pera', problem: 'Solo nombre: falta formato y marca', kind: 'name' },
+      { name: 'Lavavajillas', problem: 'Solo nombre: falta formato y marca', kind: 'name' },
+      { name: 'Pechuga de pollo', problem: 'Solo nombre: falta formato', kind: 'name' },
+      { name: 'Aceite de oliva', problem: 'Formato «1 l» y «1000 ml» en fichas distintas', kind: 'data' }
+    ];
+    const dupCount = st.dupDone ? 0 : 1;
+    const counts = { name: 3, match: st.matches.length, dup: dupCount };
+    const filterDefs = [
+      ['all', 'Todo'], ['name', 'Solo nombre · ' + counts.name], ['dup', 'Duplicados · ' + counts.dup]
+    ];
+    const filters = filterDefs.map(([id, label]) => {
+      const on = st.filter === id;
+      return { label, pressed: on ? 'true' : 'false', border: on ? '#141519' : '#CCD0DA', bg: on ? '#141519' : '#FFFFFF', color: on ? '#FFFFFF' : '#383C46', pick: () => this.setState({ filter: id }) };
+    });
+    const f = st.filter;
+    const issues = allIssues.filter((i) => f === 'all' || (f === 'name' && i.kind === 'name'))
+      .map((i) => ({ ...i, color: i.kind === 'name' ? '#8A5A00' : '#5A6070' }));
+    const matches = st.matches.map((m) => ({
+      ...m,
+      accept: () => this.setState((s) => ({ matches: s.matches.filter((x) => x.id !== m.id) })),
+      reject: () => this.setState((s) => ({ matches: s.matches.filter((x) => x.id !== m.id) }))
+    }));
+    const sw = (on) => ({ bg: on ? '#2A3BFF' : '#B9BEC9', side: on ? 'flex-end' : 'flex-start', checked: on ? 'true' : 'false' });
+    const stores = st.stores.map((s, idx) => {
+      const k = sw(s.on);
+      const running = st.running === idx;
+      return {
+        ...s,
+        trackBg: k.bg, knobSide: k.side, checked: k.checked,
+        opacity: s.on ? 1 : 0.55,
+        status: s.on ? (running ? 'Revisando ahora…' : s.status) : 'Desactivado',
+        statusColor: running ? '#1A27B8' : (s.ok || !s.on ? '#5A6070' : '#B3261E'),
+        runLabel: running ? 'Revisando…' : (s.ok ? 'Revisar ahora' : 'Reintentar'),
+        toggle: () => this.setState((x) => ({ stores: x.stores.map((y, j) => (j === idx ? { ...y, on: !y.on } : y)) })),
+        run: () => {
+          this.setState({ running: idx });
+          clearTimeout(this.t);
+          this.t = setTimeout(() => this.setState((x) => ({ running: null, stores: x.stores.map((y, j) => (j === idx ? { ...y, ok: true, status: 'Ahora · 18 precios · OK' } : y)) })), 1800);
+        }
+      };
+    });
+    const r = sw(st.robots), sc = sw(st.scope);
+    return {
+      tabs, filters, issues, matches, stores,
+      isProducts: st.tab === 'products', isStores: st.tab === 'stores',
+      showDup: !st.dupDone && (f === 'all' || f === 'dup'),
+      showMatches: f === 'all' || f === 'match',
+      matchCount: String(st.matches.length), noMatches: st.matches.length === 0,
+      issueCount: String(issues.length),
+      merge: () => this.setState({ dupDone: true }),
+      keepApart: () => this.setState({ dupDone: true }),
+      hour: st.hour, setHour: (e) => this.setState({ hour: e.target.value }),
+      pace: st.pace, setPace: (e) => this.setState({ pace: e.target.value }),
+      robotsBg: r.bg, robotsSide: r.side, robotsChecked: r.checked,
+      toggleRobots: () => this.setState((s) => ({ robots: !s.robots })),
+      scopeBg: sc.bg, scopeSide: sc.side, scopeChecked: sc.checked,
+      toggleScope: () => this.setState((s) => ({ scope: !s.scope })),
+      scopeHint: st.scope ? 'Cada noche solo se buscan los productos que están ahora en la lista.' : 'Cada noche se buscan todos los productos con ficha, para tener precios al momento de añadirlos.'
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.t); }
+}
+</script>
+</body>
+</html>

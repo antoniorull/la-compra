@@ -1,0 +1,27 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    image: supermercado-app
+    container_name: supermercado
+    restart: unless-stopped
+    environment:
+      TZ: ${TZ:-Europe/Madrid}
+      DATA_DIR: /data
+      BACKUP_DIR: /copias
+    volumes:
+      - ./data:/data
+      - ${COPIAS_DIR:-./data/copias}:/copias
+    ports:
+      # Solo local: la web no tiene contraseñas. Publícala detrás de un proxy con autenticación.
+      - "127.0.0.1:8090:8000"
+    mem_limit: 200m
+    logging:
+      options: { max-size: 5m, max-file: "3" }
+
+  test:
+    build:
+      context: .
+      target: test
+    profiles: [test]

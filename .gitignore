@@ -1,0 +1,13 @@
+.env
+data/
+__pycache__/
+.venv/
+.pytest_cache/
+node_modules/
+
+# Solo en local
+specs/
+.claude/
+.github/
+.sdd/
+docs/

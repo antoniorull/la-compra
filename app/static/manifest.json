@@ -1,0 +1,2 @@
+{"name":"La compra","short_name":"La compra","lang":"es","start_url":"/","display":"standalone","background_color":"#FFFFFF","theme_color":"#FFFFFF",
+"icons":[{"src":"/static/icon-180.png?v=2","sizes":"180x180","type":"image/png"},{"src":"/static/icon-512.png?v=2","sizes":"512x512","type":"image/png"}]}

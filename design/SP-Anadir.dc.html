@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Añadir producto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1A27B8}a:hover{color:#2A3BFF}
+button,input{font:inherit;color:inherit}
+input::placeholder{color:#5A6070}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="position:relative;width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFFFF;color:#141519;font-family:'Work Sans',system-ui,sans-serif;overflow:hidden">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 4px 20px">
+    <h1 style="margin:0;font-size:30px;line-height:36px;font-weight:300;letter-spacing:-0.045em">Añadir</h1>
+    <a href="SP-Main.dc.html" aria-label="Cerrar y volver a la lista" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#141519">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </a>
+  </header>
+
+  <div style="padding:8px 20px 12px;border-bottom:1px solid #CCD0DA">
+    <label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Buscar o crear producto</label>
+    <div style="display:flex;align-items:center;gap:10px;height:52px;box-sizing:border-box;padding:0 8px 0 14px;background:#FFFFFF;border:2px solid #2A3BFF">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5A6070" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l4 4"></path></svg>
+      <input id="q" type="text" autocomplete="off" placeholder="Busca o escribe uno nuevo" value="{{query}}" onChange="{{onQuery}}" onKeyDown="{{onKey}}" style="flex:1;min-width:0;height:100%;border:0;background:transparent;font-size:17px;outline:none">
+      <sc-if value="{{hasQuery}}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{clear}}" aria-label="Borrar búsqueda" style="flex-shrink:0;width:36px;height:36px;border:0;background:#F6F7F9;display:flex;align-items:center;justify-content:center;cursor:pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#383C46" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </sc-if>
+    </div>
+    <sc-if value="{{noQuery}}" hint-placeholder-val="{{ true }}">
+      <div style="display:flex;gap:6px;margin-top:10px">
+        <sc-for list="{{sorts}}" as="o" hint-placeholder-count="3">
+          <button onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="height:36px;padding:0 12px;border:1px solid {{o.border}};background:{{o.bg}};color:{{o.color}};font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;cursor:pointer">{{o.label}}</button>
+        </sc-for>
+      </div>
+    </sc-if>
+  </div>
+
+  <main class="scroll" style="flex:1;min-height:0;overflow-y:auto;padding:0 20px 110px">
+    <sc-if value="{{showCreate}}" hint-placeholder-val="{{ false }}">
+      <section style="margin-top:16px;border:1px solid #CCD0DA;background:#F6F7F9">
+        <div style="padding:14px 14px 10px">
+          <span style="display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;text-transform:uppercase;color:#5A6070">Producto nuevo</span>
+          <span style="display:block;margin-top:4px;font-size:20px;line-height:26px;font-weight:500">{{newName}}</span>
+          <span style="display:block;margin-top:2px;font-size:13px;line-height:18px;color:#5A6070">Se crea solo con el nombre. La ficha se puede completar después.</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;padding:10px 14px 14px">
+          <div style="display:flex;align-items:center;border:1px solid #B9BEC9;background:#FFFFFF">
+            <button onClick="{{dec}}" aria-label="Menos cantidad" style="width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer">−</button>
+            <span style="min-width:28px;text-align:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px">{{qty}}</span>
+            <button onClick="{{inc}}" aria-label="Más cantidad" style="width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer">+</button>
+          </div>
+          <button onClick="{{create}}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:46px;border:0;background:#2A3BFF;color:#FFFFFF;font-size:15px;font-weight:500;cursor:pointer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Crear y añadir</button>
+        </div>
+      </section>
+    </sc-if>
+
+    <section style="margin-top:16px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;padding-bottom:4px;border-bottom:1px solid #CCD0DA">
+        <h2 style="margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;line-height:16px;font-weight:500;text-transform:uppercase;color:#5A6070">{{listTitle}}</h2>
+        <span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;color:#5A6070">{{resultCount}}</span>
+      </div>
+      <sc-for list="{{results}}" as="r" hint-placeholder-count="8">
+        <button onClick="{{r.toggle}}" aria-pressed="{{r.pressed}}" aria-label="{{r.aria}}" style="width:100%;display:flex;align-items:center;gap:12px;min-height:62px;padding:8px 0;border:0;border-bottom:1px solid #E1E4EA;background:transparent;text-align:left;cursor:pointer">
+          <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+            <span style="font-size:17px;line-height:22px;font-weight:{{r.weight}};color:#141519">{{r.name}}</span>
+            <span style="font-size:13px;line-height:18px;color:{{r.descColor}}">{{r.desc}}</span>
+          </span>
+          <span style="flex-shrink:0;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:{{r.stateColor}}">{{r.stateLabel}}</span>
+          <span style="flex-shrink:0;width:32px;height:32px;box-sizing:border-box;border:{{r.boxBorder}};background:{{r.boxBg}};display:flex;align-items:center;justify-content:center">
+            <sc-if value="{{r.inList}}" hint-placeholder-val="{{ false }}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+            </sc-if>
+            <sc-if value="{{r.notInList}}" hint-placeholder-val="{{ true }}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1A27B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"></path></svg>
+            </sc-if>
+          </span>
+        </button>
+      </sc-for>
+      <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
+        <p style="margin:16px 0 0;font-size:14px;line-height:20px;color:#5A6070">Nada en el histórico con ese nombre. Créalo arriba.</p>
+      </sc-if>
+    </section>
+  </main>
+
+  <div style="position:absolute;left:0;right:0;bottom:0;padding:12px 16px 20px;background:#FFFFFF;border-top:1px solid #CCD0DA;display:flex;align-items:center;gap:12px">
+    <span style="flex:1;min-width:0;font-size:14px;line-height:20px;color:#383C46">{{summary}}</span>
+    <a href="SP-Main.dc.html" style="flex-shrink:0;display:flex;align-items:center;justify-content:center;height:52px;padding:0 28px;background:#B8E62E;color:#141519;text-decoration:none;font-size:16px;font-weight:500">Listo</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = {
+      query: '',
+      sort: 'freq',
+      qty: 1,
+      next: 100,
+      added: 0,
+      catalog: [
+        { id: 'p1', name: 'Plátanos', detail: 'Canarias · 1 kg', uses: 22, ago: 0, inList: true },
+        { id: 'p2', name: 'Tomates pera', detail: '', uses: 9, ago: 0, inList: true },
+        { id: 'p3', name: 'Leche semidesnatada', detail: 'Pascual · 1 L', uses: 14, ago: 0, inList: true },
+        { id: 'p4', name: 'Yogur natural', detail: 'Pack 4 × 125 g', uses: 11, ago: 0, inList: true },
+        { id: 'p5', name: 'Arroz redondo', detail: '1 kg', uses: 6, ago: 0, inList: true },
+        { id: 'p6', name: 'Aceite de oliva', detail: 'Virgen extra · 1 L', uses: 4, ago: 0, inList: true },
+        { id: 'p7', name: 'Lavavajillas', detail: '', uses: 3, ago: 0, inList: true },
+        { id: 'p8', name: 'Pan de molde', detail: 'Integral · 450 g', uses: 18, ago: 1 },
+        { id: 'p9', name: 'Café molido', detail: 'Natural · 250 g', uses: 8, ago: 2 },
+        { id: 'p10', name: 'Huevos', detail: 'Docena · talla M', uses: 20, ago: 3 },
+        { id: 'p11', name: 'Pechuga de pollo', detail: '', uses: 12, ago: 6 },
+        { id: 'p12', name: 'Papel de cocina', detail: 'Pack 4', uses: 7, ago: 8 },
+        { id: 'p13', name: 'Queso tierno', detail: '', uses: 6, ago: 12 },
+        { id: 'p14', name: 'Cebollas', detail: 'Malla 1 kg', uses: 10, ago: 5 },
+        { id: 'p15', name: 'Macarrones', detail: '500 g', uses: 9, ago: 9 },
+        { id: 'p16', name: 'Harina', detail: '1 kg', uses: 5, ago: 20 },
+        { id: 'p17', name: 'Lechuga', detail: '', uses: 8, ago: 4 },
+        { id: 'p18', name: 'Papel higiénico', detail: 'Pack 12', uses: 6, ago: 15 }
+      ]
+    };
+  }
+  create() {
+    const raw = this.state.query.trim();
+    if (!raw) return;
+    const name = raw.charAt(0).toUpperCase() + raw.slice(1);
+    this.setState((s) => ({
+      query: '', qty: 1, next: s.next + 1, added: s.added + 1,
+      catalog: [{ id: 'n' + s.next, name, detail: '', uses: 0, ago: -1, inList: true, isNew: true, qty: s.qty }, ...s.catalog]
+    }));
+  }
+  renderVals() {
+    const norm = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const { query, catalog, sort, qty, added } = this.state;
+    const q = norm(query);
+    const when = (d) => (d < 0 ? 'nuevo' : d === 0 ? 'en la lista' : d === 1 ? 'comprado ayer' : 'hace ' + d + ' días');
+    let list = q ? catalog.filter((p) => norm(p.name).includes(q)) : catalog.slice();
+    if (sort === 'freq' || q) list.sort((a, b) => b.uses - a.uses);
+    if (sort === 'recent' && !q) list.sort((a, b) => a.ago - b.ago);
+    if (sort === 'az' && !q) list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    const toggle = (id) => () => this.setState((s) => {
+      let delta = 0;
+      const cat = s.catalog.map((p) => {
+        if (p.id !== id) return p;
+        delta = p.inList ? -1 : 1;
+        return { ...p, inList: !p.inList };
+      });
+      return { catalog: cat, added: s.added + delta };
+    });
+    const results = list.map((p) => {
+      const on = !!p.inList;
+      const base = p.detail ? p.detail : 'Solo nombre';
+      const extra = p.isNew ? 'recién creado' : (p.uses ? p.uses + ' veces' : '');
+      return {
+        name: p.name,
+        desc: extra ? base + ' · ' + extra : base,
+        descColor: '#5A6070',
+        weight: on ? 500 : 400,
+        inList: on,
+        notInList: !on,
+        pressed: on ? 'true' : 'false',
+        aria: on ? 'Quitar ' + p.name + ' de la lista' : 'Volver a poner ' + p.name + ' en la lista',
+        stateLabel: on ? 'en la lista' : (p.ago > 0 ? when(p.ago) : ''),
+        stateColor: on ? '#1A27B8' : '#5A6070',
+        boxBorder: on ? '0' : '1px solid #2A3BFF',
+        boxBg: on ? '#2A3BFF' : '#FFFFFF',
+        toggle: toggle(p.id)
+      };
+    });
+    const exact = catalog.some((p) => norm(p.name) === q);
+    const sorts = [['freq', 'Frecuentes'], ['recent', 'Recientes'], ['az', 'A–Z']].map(([id, label]) => {
+      const on = sort === id;
+      return { label, pressed: on ? 'true' : 'false', border: on ? '#141519' : '#CCD0DA', bg: on ? '#141519' : '#FFFFFF', color: on ? '#FFFFFF' : '#383C46', pick: () => this.setState({ sort: id }) };
+    });
+    const inList = catalog.filter((p) => p.inList).length;
+    return {
+      query,
+      hasQuery: !!q,
+      noQuery: !q,
+      showCreate: !!q && !exact,
+      newName: query.trim() ? query.trim().charAt(0).toUpperCase() + query.trim().slice(1) : '',
+      qty,
+      inc: () => this.setState((s) => ({ qty: Math.min(99, s.qty + 1) })),
+      dec: () => this.setState((s) => ({ qty: Math.max(1, s.qty - 1) })),
+      create: () => this.create(),
+      clear: () => this.setState({ query: '' }),
+      onQuery: (e) => this.setState({ query: e.target.value }),
+      onKey: (e) => { if (e.key === 'Enter' && q && !exact) { e.preventDefault(); this.create(); } },
+      sorts,
+      listTitle: q ? 'En el histórico' : 'Todos tus productos',
+      resultCount: String(results.length),
+      results,
+      noResults: !!q && results.length === 0,
+      summary: added > 0 ? added + (added === 1 ? ' añadido' : ' añadidos') + ' · ' + inList + ' en la lista' : inList + ' en la lista'
+    };
+  }
+}
+</script>
+</body>
+</html>

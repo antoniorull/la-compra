@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ficha de producto</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#1A27B8}a:hover{color:#2A3BFF}
+button,input,select{font:inherit;color:inherit}
+input::placeholder{color:#5A6070}
+input:focus,select:focus{outline:2px solid #2A3BFF;outline-offset:0}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFFFF;color:#141519;font-family:'Work Sans',system-ui,sans-serif;overflow:hidden">
+  <header style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 8px;border-bottom:1px solid #E1E4EA">
+    <a href="SP-Main.dc.html" style="display:flex;align-items:center;gap:4px;height:44px;padding:0 10px 0 4px;border-radius:0;text-decoration:none;font-size:15px;font-weight:500">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>Lista
+    </a>
+    <span style="font-size:16px;font-weight:500">Ficha de producto</span>
+    <a href="SP-Main.dc.html" style="display:flex;align-items:center;height:44px;padding:0 12px;border-radius:0;text-decoration:none;font-size:15px;font-weight:500">Guardar</a>
+  </header>
+
+  <main class="scroll" style="flex:1;min-height:0;overflow-y:auto;padding:16px 20px 28px;display:flex;flex-direction:column;gap:20px">
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label for="f-name" style="font-size:13px;font-weight:500;color:#5A6070">Nombre</label>
+      <input id="f-name" type="text" value="{{name}}" onChange="{{setName}}" style="height:52px;box-sizing:border-box;padding:0 14px;border:1px solid #B9BEC9;border-radius:0;font-size:20px;font-weight:500;background:#FFFFFF">
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label for="f-brand" style="font-size:13px;font-weight:500;color:#5A6070">Marca</label>
+        <input id="f-brand" type="text" placeholder="Cualquiera" value="{{brand}}" onChange="{{setBrand}}" style="height:48px;box-sizing:border-box;padding:0 12px;border:1px solid #B9BEC9;border-radius:0;font-size:16px;background:#FFFFFF;min-width:0">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <label for="f-cat" style="font-size:13px;font-weight:500;color:#5A6070">Categoría</label>
+        <select id="f-cat" value="{{cat}}" onChange="{{setCat}}" style="height:48px;box-sizing:border-box;padding:0 10px;border:1px solid #B9BEC9;border-radius:0;font-size:16px;background:#FFFFFF;min-width:0">
+          <option value="">Sin categoría</option>
+          <option value="Frutería">Frutería</option>
+          <option value="Lácteos">Lácteos</option>
+          <option value="Carnicería">Carnicería</option>
+          <option value="Despensa">Despensa</option>
+          <option value="Limpieza">Limpieza</option>
+        </select>
+      </div>
+    </div>
+
+    <fieldset style="margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:6px">
+      <legend style="padding:0;margin-bottom:6px;font-size:13px;font-weight:500;color:#5A6070">Formato</legend>
+      <div style="display:flex;gap:8px;align-items:center">
+        <label for="f-qty" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Cantidad</label>
+        <input id="f-qty" type="text" inputmode="decimal" placeholder="—" value="{{qty}}" onChange="{{setQty}}" style="width:72px;height:48px;box-sizing:border-box;padding:0 12px;border:1px solid #B9BEC9;border-radius:0;font-size:16px;text-align:center;background:#FFFFFF">
+        <div style="flex:1;display:flex;height:48px;padding:3px;box-sizing:border-box;background:#F6F7F9;border-radius:0;gap:2px">
+          <sc-for list="{{units}}" as="u" hint-placeholder-count="5">
+            <button onClick="{{u.pick}}" aria-pressed="{{u.pressed}}" style="flex:1;border:0;border-radius:0;background:{{u.bg}};box-shadow:{{u.shadow}};font-size:14px;font-weight:{{u.weight}};cursor:pointer">{{u.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+    </fieldset>
+
+    <section style="display:flex;flex-direction:column;gap:10px">
+      <h2 style="margin:0;font-size:12px;line-height:16px;font-weight:500;font-family:'JetBrains Mono',ui-monospace,monospace;letter-spacing:0;text-transform:uppercase;color:#5A6070">Histórico</h2>
+      <div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:8px">
+        <div style="padding:12px;border-radius:0;background:#F6F7F9">
+          <p style="margin:0;font-size:18px;font-weight:500">14</p>
+          <p style="margin:2px 0 0;font-size:12px;color:#5A6070">veces comprada</p>
+        </div>
+        <div style="padding:12px;border-radius:0;background:#F6F7F9">
+          <p style="margin:0;font-size:18px;font-weight:500">5 días</p>
+          <p style="margin:2px 0 0;font-size:12px;color:#5A6070">desde la última</p>
+        </div>
+        <div style="padding:12px;border-radius:0;background:#F6F7F9">
+          <p style="margin:0;font-size:18px;font-weight:500">~9 días</p>
+          <p style="margin:2px 0 0;font-size:12px;color:#5A6070">entre compras</p>
+        </div>
+      </div>
+    </section>
+
+    <div style="display:flex;flex-direction:column;gap:4px;padding-top:4px">
+      <a href="SP-Main.dc.html" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:0;background:{{accent}};color:#FFFFFF;text-decoration:none;font-size:16px;font-weight:500">Añadir a la lista</a>
+      <button style="height:48px;border:0;background:transparent;color:#B3261E;font-size:15px;font-weight:500;cursor:pointer">Quitar del histórico</button>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2A3BFF","options":["#2A3BFF","#B8E62E","#141519"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.state = { name: 'Leche semidesnatada', brand: 'Pascual', cat: 'Lácteos', qty: '1', unit: 'L', ean: '', mode: 'exact' };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#2A3BFF';
+    const s = this.state;
+    const set = (k) => (e) => this.setState({ [k]: e.target.value });
+    const filled = [s.name, s.brand, s.cat, s.qty, s.unit, s.ean].filter((v) => String(v || '').trim()).length;
+    const pct = Math.round((filled / 6) * 100);
+    const baseUnit = { g: 'kg', kg: 'kg', ml: 'L', L: 'L', ud: 'ud' }[s.unit] || 'ud';
+    let hint = 'Ficha lista para comparar precios.';
+    if (s.mode === 'none') hint = 'Este producto no entra en la comparación de precios. Puede quedarse solo con el nombre.';
+    else if (s.mode === 'exact' && !s.ean.trim()) hint = 'Falta el código de barras: con él se encuentra este producto exacto en cada supermercado.';
+    else if (!s.qty.trim()) hint = 'Falta el formato: sin él no se puede calcular el precio por ' + baseUnit + '.';
+    else if (s.mode === 'exact' && !s.brand.trim()) hint = 'Falta la marca para buscar el producto exacto.';
+    const good = pct === 100 || s.mode === 'none';
+    const units = ['g', 'kg', 'ml', 'L', 'ud'].map((u) => {
+      const on = s.unit === u;
+      return { label: u, pressed: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', shadow: on ? '0 1px 3px rgba(23,24,26,0.14)' : 'none', weight: on ? 500 : 400, pick: () => this.setState({ unit: u }) };
+    });
+    const modeDefs = [
+      { id: 'exact', title: 'Este producto exacto', desc: 'Misma marca y formato en los tres supermercados.' },
+      { id: 'flexible', title: 'Cualquier equivalente', desc: 'Vale otra marca; se compara el precio por ' + baseUnit + '.' },
+      { id: 'none', title: 'No comparar', desc: 'Solo para apuntarlo en la lista.' }
+    ];
+    const modes = modeDefs.map((m) => {
+      const on = s.mode === m.id;
+      return { ...m, pressed: on ? 'true' : 'false', border: on ? accent : '#CCD0DA', bg: on ? '#F4F5FF' : '#FFFFFF', dot: on ? '5px solid ' + accent : '2px solid #B9BEC9', pick: () => this.setState({ mode: m.id }) };
+    });
+    return {
+      accent,
+      name: s.name, brand: s.brand, cat: s.cat, qty: s.qty, ean: s.ean,
+      setName: set('name'), setBrand: set('brand'), setCat: set('cat'), setQty: set('qty'), setEan: set('ean'),
+      scan: () => this.setState({ ean: '8410000000000' }),
+      filled, pct, pctWidth: pct + '%', hint, baseUnit,
+      statusBg: good ? '#EEF0FF' : '#FFF4DC',
+      statusBar: good ? accent : '#C98A0B',
+      units, modes
+    };
+  }
+}
+</script>
+</body>
+</html>
