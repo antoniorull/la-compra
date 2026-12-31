@@ -4,6 +4,12 @@
 
 Lista de la compra y menús de la semana, compartidos por la gente de casa y alojados en tu propio equipo. Sin cuentas en la nube, sin anuncios y sin analítica.
 
+<p>
+  <img src="docs/lista.png" width="260" alt="Lista de la compra compartida">
+  <img src="docs/menus.png" width="260" alt="Menús de la semana">
+  <img src="docs/plato.png" width="260" alt="Ficha de un plato con sus ingredientes">
+</p>
+
 ## Para qué sirve
 
 - **Lista compartida.** Cada persona elige quién es, apunta lo que falta y lo marca al comprarlo. Los cambios de los demás aparecen solos en unos segundos.
